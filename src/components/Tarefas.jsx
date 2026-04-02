@@ -8,8 +8,16 @@ function Tarefas(props) {
         <ul className="space-y-4 p-6 bg-slate-200 rounded-md shadow">
             {props.tarefas.map((tarefa) => (
                 <li key={tarefa.id} className="flex gap-2">   
-                    <button className="w-full bg-slate-400 text-white p-2 rounded-md">{tarefa.title}</button> 
-                    <button className="text-xs  bg-slate-400 text-white p-2 rounded-md">Ver detalhes</button>
+                    <button 
+                        onClick={() => props.onTarefaClick(tarefa.id)} 
+                        className={`text-left w-full bg-slate-400 text-white p-2 rounded-md ${tarefa.isCompleted && "line-through"}`}
+                    >
+                        {tarefa.title}
+                       
+                    </button> 
+                    <button className="text-xs  bg-slate-400 text-white p-2 rounded-md">
+                        Ver detalhes
+                    </button>
                 </li>
             ))}
         </ul>
